@@ -3,7 +3,10 @@
     <header class="main-header">
       <div class="header-content">
         <span class="subtitle">{{ clientName }}</span>
-        <h1>Horizon Timeline</h1>
+        <div class="title-nav">
+          <h1>Horizon Timeline</h1>
+          <RouterLink to="/opportunities" class="alt-page-link">Opportunities</RouterLink>
+        </div>
       </div>
     </header>
 

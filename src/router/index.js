@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import TimelineView from '../views/TimelineView.vue'
+import OpportunitiesView from '../views/OpportunitiesView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -12,6 +13,11 @@ const router = createRouter({
       path: '/timeline',
       name: 'timeline',
       component: TimelineView
+    },
+    {
+      path: '/opportunities',
+      name: 'opportunities',
+      component: OpportunitiesView
     }
   ]
 })
