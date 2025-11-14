@@ -76,18 +76,30 @@ export function useTimeline() {
     return { minDate, maxDate }
   }
 
-  // Convert date to timeline position (percentage)
-  function dateToPosition(dateString) {
+  // Convert date to timeline position (pixels)
+  function dateToPosition(dateString, quarterGroups = {}) {
     const date = new Date(dateString)
     const quarter = getQuarter(dateString)
 
     const quarterIndex = quarters.value.findIndex(q => q.id === quarter.id)
-    if (quarterIndex === -1) return 5
+    if (quarterIndex === -1) return 140
 
-    const totalQuarters = quarters.value.length
-    const spacing = 85
-    const startOffset = 5
-    const position = startOffset + (quarterIndex * (spacing / (totalQuarters - 1)))
+    const cardWidth = 280
+    const staggerOffset = 140 // horizontal offset between cards in same quarter
+    const quarterGap = 200 // gap between quarters
+    const startOffset = 140
+
+    // Calculate position by accumulating widths of previous quarters
+    let position = startOffset
+
+    for (let i = 0; i < quarterIndex; i++) {
+      const qId = quarters.value[i].id
+      const cardsInQuarter = quarterGroups[qId]?.length || 0
+      const quarterWidth = cardsInQuarter > 0
+        ? cardWidth + (cardsInQuarter - 1) * staggerOffset
+        : 0
+      position += quarterWidth + quarterGap
+    }
 
     return position
   }

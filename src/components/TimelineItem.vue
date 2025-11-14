@@ -4,8 +4,8 @@
     :class="{ active: isActive }"
     :data-case="useCase.id"
     :data-category="useCase.category"
-    :data-position="position"
-    :style="{ left: `${position}%`, top: `${top}px` }"
+    :data-position="positionPx"
+    :style="{ left: `${positionPx}px`, top: `${top}px` }"
     @mouseenter="$emit('hover', useCase.id)"
     @mouseleave="$emit('unhover', useCase.id)"
   >
@@ -47,7 +47,7 @@ defineProps({
     type: Number,
     required: true
   },
-  position: {
+  positionPx: {
     type: Number,
     required: true
   },

@@ -1,15 +1,5 @@
 <template>
   <div class="page-container opportunities-page">
-    <header class="main-header">
-      <div class="header-content">
-        <span class="subtitle">{{ clientName }}</span>
-        <div class="title-nav">
-          <h1>Opportunities</h1>
-          <RouterLink to="/timeline" class="alt-page-link">Horizon Timeline</RouterLink>
-        </div>
-      </div>
-    </header>
-
     <!-- Scroll Indicators -->
     <div
       class="scroll-indicator scroll-indicator-left"
@@ -52,88 +42,15 @@
           height: `${canvasSize.height}px`
         }"
       >
-        <div
-          v-for="(opportunity, index) in positionedOpportunities"
-          :key="opportunity.opportunityId"
-          class="opportunity-card"
-          :class="{ flipped: flippedCards.has(opportunity.opportunityId) }"
-          :style="{
-            left: `${opportunity.x}px`,
-            top: `${opportunity.y}px`,
-            transform: `rotate(${opportunity.rotation}deg)`
-          }"
-          @click="toggleFlip(opportunity.opportunityId)"
-        >
-          <div class="card-inner">
-            <!-- Front of card -->
-            <div class="card-front">
-              <div class="card-header">
-                <div class="card-number">{{ String(index + 1).padStart(2, '0') }}</div>
-                <div class="card-id">{{ opportunity.opportunityId }}</div>
-              </div>
-              <div class="card-challenge">{{ opportunity.challenge }}</div>
-              <div class="card-pain-point">
-                <div class="pain-point-icon">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M12 9v4"/>
-                    <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87L13.637 3.59a1.914 1.914 0 0 0-3.274 0z"/>
-                    <path d="M12 16h.01"/>
-                  </svg>
-                </div>
-                <div class="pain-point-text">{{ opportunity.painPoint }}</div>
-              </div>
-            </div>
-
-            <!-- Back of card -->
-            <div class="card-back">
-              <div class="card-back-content">
-                <div class="detail-section">
-                  <div class="detail-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                    </svg>
-                  </div>
-                  <div class="detail-text">
-                    <p>{{ opportunity.processName }} → {{ opportunity.processStep }}</p>
-                  </div>
-                </div>
-                <div class="detail-section">
-                  <div class="detail-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                      <polyline points="22 4 12 14.01 9 11.01"/>
-                    </svg>
-                  </div>
-                  <div class="detail-text">
-                    <p>{{ opportunity.desiredOutcome }}</p>
-                  </div>
-                </div>
-                <div class="detail-section">
-                  <div class="detail-icon ai-solution">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <path d="M12 3v3m0 12v3m9-9h-3M6 12H3m16.5 7.5l-2.1-2.1M6.6 6.6 4.5 4.5m12.9-.1 2.1-2.1m-13 13-2.1 2.1M12 8l-1.5 4h3L12 16"/>
-                    </svg>
-                  </div>
-                  <div class="detail-text">
-                    <p>{{ opportunity.suggestedAIUse }}</p>
-                  </div>
-                </div>
-                <div class="detail-section">
-                  <div class="detail-icon">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                      <line x1="12" y1="20" x2="12" y2="10"/>
-                      <line x1="18" y1="20" x2="18" y2="4"/>
-                      <line x1="6" y1="20" x2="6" y2="16"/>
-                    </svg>
-                  </div>
-                  <div class="detail-text">
-                    <p>{{ opportunity.metricImpacted }}</p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+        <OpportunityCard
+          v-for="(opp, index) in positionedOpportunities"
+          :key="opp.opportunityId"
+          :opportunity="opp"
+          :index="index + 1"
+          :position="{ x: opp.x, y: opp.y, rotation: opp.rotation }"
+          :is-flipped="flippedCards.has(opp.opportunityId)"
+          @flip="toggleFlip(opp.opportunityId)"
+        />
       </div>
     </div>
   </div>
@@ -142,8 +59,9 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
 import { useTimeline } from '@/composables/useTimeline'
+import OpportunityCard from '@/components/OpportunityCard.vue'
 
-const { clientName, loadTimelineData } = useTimeline()
+const { loadTimelineData } = useTimeline()
 
 const opportunities = ref([])
 const flippedCards = ref(new Set())
