@@ -110,18 +110,16 @@ h1 {
   font-size: 56px;
   font-weight: 700;
   letter-spacing: -2px;
-  line-height: 1;
   background: linear-gradient(135deg, var(--color-accent), var(--color-accent-light));
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
-  background-clip: text;;
+  background-clip: text;
 }
 
 .title-nav {
   display: flex;
   align-items: flex-end;
   gap: var(--spacing-lg);
-  padding: var(--spacing-sm) 0;
 }
 
 .alt-page-link {
@@ -131,7 +129,7 @@ h1 {
   text-decoration: none;
   transition: all var(--transition);
   position: relative;
-  margin-bottom: 4px;
+  padding-bottom: 18px;
 
   &:hover {
     color: var(--color-accent);
@@ -140,7 +138,7 @@ h1 {
   &::after {
     content: '';
     position: absolute;
-    bottom: -2px;
+    bottom: 16px;
     left: 0;
     width: 0;
     height: 2px;
