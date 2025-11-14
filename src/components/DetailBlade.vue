@@ -15,10 +15,9 @@
       <div class="blade-info-grid">
         <div class="blade-card">
           <div class="card-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
               <circle cx="12" cy="12" r="10"/>
-              <line x1="12" y1="8" x2="12" y2="12"/>
-              <line x1="12" y1="16" x2="12.01" y2="16"/>
+              <path d="M8 12h8M12 8v8"/>
             </svg>
           </div>
           <div class="blade-card-content">
@@ -29,12 +28,12 @@
         <div class="blade-card">
           <div class="card-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-              <polyline points="22 4 12 14.01 9 11.01"/>
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="4"/>
             </svg>
           </div>
           <div class="blade-card-content">
-            <h3>Betere uitkomst</h3>
+            <h3>Doelen</h3>
             <p class="blade-text">{{ useCase?.uitkomst }}</p>
           </div>
         </div>
@@ -49,59 +48,42 @@
             <p class="blade-text">{{ useCase?.proces }}</p>
           </div>
         </div>
-      </div>
-
-      <div class="blade-kpi-section">
-        <h3>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <line x1="12" y1="20" x2="12" y2="10"/>
-            <line x1="18" y1="20" x2="18" y2="4"/>
-            <line x1="6" y1="20" x2="6" y2="16"/>
-          </svg>
-          Key Performance Indicators
-        </h3>
-        <div class="kpi-list">
-          <div class="kpi-item">
-            <span class="kpi-icon">📊</span>
-            <span class="kpi-text">{{ useCase?.kpi }}</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="blade-opportunities-section" v-if="useCase?.opportunities && useCase.opportunities.length > 0">
-        <button class="opportunities-header" @click="opportunitiesExpanded = !opportunitiesExpanded">
-          <h3>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <div class="blade-card" v-if="useCase?.opportunities && useCase.opportunities.length > 0">
+          <div class="card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"/>
               <line x1="12" y1="8" x2="12" y2="16"/>
               <line x1="8" y1="12" x2="16" y2="12"/>
             </svg>
-            Opportunities ({{ useCase.opportunities.length }})
-          </h3>
-          <svg
-            class="collapse-icon"
-            :class="{ expanded: opportunitiesExpanded }"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-          >
-            <polyline points="6 9 12 15 18 9"/>
-          </svg>
-        </button>
-        <div class="opportunities-content" :class="{ expanded: opportunitiesExpanded }">
-          <div class="opportunity-list">
-            <div
-              v-for="opportunity in opportunityDetails"
-              :key="opportunity.id"
-              class="opportunity-item"
-            >
-              <span class="opportunity-description">{{ opportunity.description }}</span>
-            </div>
+          </div>
+          <div class="blade-card-content">
+            <h3>Opportuniteiten ({{ useCase.opportunities.length }})</h3>
+            <ul class="blade-list">
+              <li v-for="opportunity in opportunityDetails" :key="opportunity.id">
+                {{ opportunity.description }}
+              </li>
+            </ul>
           </div>
         </div>
+      </div>
+
+      <div class="blade-kpi-section" v-if="useCase?.kpi && useCase.kpi.length > 0">
+        <h3>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+            <polyline points="16 7 22 7 22 13"/>
+          </svg>
+          KPI's
+        </h3>
+        <ul class="kpi-list">
+          <li
+            v-for="(kpi, index) in useCase.kpi"
+            :key="index"
+            class="kpi-item"
+          >
+            {{ kpi }}
+          </li>
+        </ul>
       </div>
 
       <div class="blade-timeline-section">
@@ -112,7 +94,7 @@
             <div class="blade-phase-marker" style="left: calc(16.67% - 8px);">
               <div class="marker-dot"></div>
               <span class="marker-text-wrapper">
-                <span class="marker-label">Now</span>
+                <span class="marker-label">Nu</span>
               </span>
             </div>
             <div class="blade-phase-marker" style="left: calc(50% - 8px);">
@@ -182,7 +164,6 @@ const props = defineProps({
 
 defineEmits(['close'])
 
-const opportunitiesExpanded = ref(false)
 const opportunitiesData = ref([])
 
 // Load opportunities data

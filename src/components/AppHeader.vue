@@ -1,7 +1,7 @@
 <template>
   <header class="main-header">
     <div class="header-content">
-      <span class="subtitle">{{ clientName }}</span>
+      <span class="subtitle">{{ clientName }} &#8212; StartAI</span>
       <div class="title-nav">
         <h1>{{ currentPageTitle }}</h1>
         <RouterLink :to="otherPageRoute" class="alt-page-link">
@@ -20,8 +20,8 @@ const route = useRoute()
 const clientName = ref('')
 
 const PAGE_TITLES = {
-  timeline: 'Timeline',
-  opportunities: 'Opportunities'
+  timeline: 'Tijdlijn',
+  opportunities: 'Opportuniteiten'
 }
 
 const currentPageTitle = computed(() => {

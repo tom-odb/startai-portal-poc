@@ -1,7 +1,10 @@
 <template>
   <div
     class="opportunity-card"
-    :class="{ flipped: isFlipped }"
+    :class="[
+      { flipped: isFlipped },
+      `importance-${importanceLevel}`
+    ]"
     :style="{
       left: `${position.x}px`,
       top: `${position.y}px`,
@@ -19,10 +22,9 @@
         <div class="card-challenge">{{ opportunity.challenge }}</div>
         <div class="card-pain-point">
           <div class="pain-point-icon">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 9v4"/>
-              <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636-2.87L13.637 3.59a1.914 1.914 0 0 0-3.274 0z"/>
-              <path d="M12 16h.01"/>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <circle cx="12" cy="12" r="10"/>
+              <path d="M8 12h8M12 8v8"/>
             </svg>
           </div>
           <div class="pain-point-text">{{ opportunity.painPoint }}</div>
@@ -45,8 +47,8 @@
           <div class="detail-section">
             <div class="detail-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
-                <polyline points="22 4 12 14.01 9 11.01"/>
+                <circle cx="12" cy="12" r="10"/>
+                <circle cx="12" cy="12" r="4"/>
               </svg>
             </div>
             <div class="detail-text">
@@ -56,7 +58,8 @@
           <div class="detail-section">
             <div class="detail-icon ai-solution">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <path d="M12 3v3m0 12v3m9-9h-3M6 12H3m16.5 7.5l-2.1-2.1M6.6 6.6 4.5 4.5m12.9-.1 2.1-2.1m-13 13-2.1 2.1M12 8l-1.5 4h3L12 16"/>
+                <path d="M12 3l1.5 4.5L18 9l-4.5 1.5L12 15l-1.5-4.5L6 9l4.5-1.5L12 3z"/>
+                <path d="M19 15l0.75 2.25L22 18l-2.25 0.75L19 21l-0.75-2.25L16 18l2.25-0.75L19 15z"/>
               </svg>
             </div>
             <div class="detail-text">
@@ -66,9 +69,8 @@
           <div class="detail-section">
             <div class="detail-icon">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <line x1="12" y1="20" x2="12" y2="10"/>
-                <line x1="18" y1="20" x2="18" y2="4"/>
-                <line x1="6" y1="20" x2="6" y2="16"/>
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                <polyline points="16 7 22 7 22 13"/>
               </svg>
             </div>
             <div class="detail-text">
@@ -82,7 +84,9 @@
 </template>
 
 <script setup>
-defineProps({
+import { computed } from 'vue'
+
+const props = defineProps({
   opportunity: {
     type: Object,
     required: true
@@ -102,6 +106,17 @@ defineProps({
 })
 
 defineEmits(['flip'])
+
+// Calculate importance level based on score
+// Higher scores are better opportunities
+// 0: none (light gray), 1-2: low (gray), 3-4: high (blue), 5: priority (green)
+const importanceLevel = computed(() => {
+  const score = props.opportunity.importance
+  if (!score) return 'none'
+  if (score >= 5) return 'priority'
+  if (score >= 3) return 'high'
+  return 'low'
+})
 </script>
 
 <style scoped lang="scss">
@@ -147,6 +162,89 @@ defineEmits(['flip'])
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   display: flex;
   flex-direction: column;
+}
+
+// Importance-based colors (positive scale: muted purple → vibrant magenta)
+// Scale uses brightness/saturation to show increasing value and opportunity
+.importance-none {
+  .card-front,
+  .card-back {
+    border-left-color: #d1d5db; // gray-300 - neutral, unscored
+  }
+
+  .card-number {
+    background: linear-gradient(135deg, #d1d5db, #9ca3af);
+  }
+
+  .card-id {
+    color: #9ca3af;
+  }
+
+  .pain-point-icon {
+    background: linear-gradient(135deg, rgba(209, 213, 219, 0.15), rgba(156, 163, 175, 0.15));
+    color: #9ca3af;
+  }
+}
+
+.importance-low {
+  .card-front,
+  .card-back {
+    border-left-color: #c4b5fd; // violet-300 - soft, emerging value
+  }
+
+  .card-number {
+    background: linear-gradient(135deg, #c4b5fd, #a78bfa);
+  }
+
+  .card-id {
+    color: #a78bfa;
+  }
+
+  .pain-point-icon {
+    background: linear-gradient(135deg, rgba(196, 181, 253, 0.15), rgba(167, 139, 250, 0.15));
+    color: #a78bfa;
+  }
+}
+
+.importance-high {
+  .card-front,
+  .card-back {
+    border-left-color: #a78bfa; // violet-400 - strong value
+  }
+
+  .card-number {
+    background: linear-gradient(135deg, #a78bfa, #8b5cf6);
+  }
+
+  .card-id {
+    color: #8b5cf6;
+  }
+
+  .pain-point-icon {
+    background: linear-gradient(135deg, rgba(167, 139, 250, 0.15), rgba(139, 92, 246, 0.15));
+    color: #8b5cf6;
+  }
+}
+
+.importance-priority {
+  .card-front,
+  .card-back {
+    border-left-color: #d946ef; // fuchsia-500 - maximum value, top opportunity
+    box-shadow: 0 4px 16px rgba(217, 70, 239, 0.4);
+  }
+
+  .card-number {
+    background: linear-gradient(135deg, #d946ef, #c026d3);
+  }
+
+  .card-id {
+    color: #c026d3;
+  }
+
+  .pain-point-icon {
+    background: linear-gradient(135deg, rgba(217, 70, 239, 0.15), rgba(192, 38, 211, 0.15));
+    color: #c026d3;
+  }
 }
 
 .card-front {
@@ -278,5 +376,6 @@ defineEmits(['flip'])
 .detail-text {
   flex: 1;
   min-width: 0;
+  margin-top: 4px;
 }
 </style>

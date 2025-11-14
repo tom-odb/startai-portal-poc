@@ -47,29 +47,34 @@
       <div class="timeline-items" :style="{ minHeight: `${containerHeight}px`, minWidth: `${containerWidth}px` }">
         <div
           v-for="item in positionedItems"
-          :key="item.useCase.id"
-          class="timeline-connector"
-          :class="{ hover: hoveredItem === item.useCase.id }"
-          :style="{
-            left: `${item.position + 20}px`,
-            height: `${item.top}px`,
-            top: '0px'
-          }"
-        ></div>
-        <TimelineItem
-          v-for="(item, index) in positionedItems"
-          :key="item.useCase.id"
-          :use-case="item.useCase"
-          :index="index + 1"
-          :position-px="item.position"
-          :top="item.top"
-          :phase-indicators="item.phaseIndicators"
-          :is-active="activeItem === item.useCase.id"
-          @toggle="togglePreview"
-          @open-blade="openBlade"
-          @hover="hoveredItem = $event"
-          @unhover="hoveredItem = null"
-        />
+          :key="`group-${item.useCase.id}`"
+          class="timeline-item-group"
+          @mouseenter="hoveredItem = item.useCase.id"
+          @mouseleave="hoveredItem = null"
+        >
+          <div
+            class="timeline-connector"
+            :class="{
+              hover: hoveredItem === item.useCase.id,
+              active: activeItem === item.useCase.id
+            }"
+            :style="{
+              left: `${item.position + 20}px`,
+              height: `${item.top}px`,
+              top: '0px'
+            }"
+          ></div>
+          <TimelineItem
+            :use-case="item.useCase"
+            :index="positionedItems.findIndex(i => i.useCase.id === item.useCase.id) + 1"
+            :position-px="item.position"
+            :top="item.top"
+            :phase-indicators="item.phaseIndicators"
+            :is-active="activeItem === item.useCase.id"
+            @toggle="togglePreview"
+            @open-blade="openBlade"
+          />
+        </div>
       </div>
     </div>
 
