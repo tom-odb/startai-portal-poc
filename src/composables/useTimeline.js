@@ -1,0 +1,174 @@
+import { ref, computed } from 'vue'
+
+export function useTimeline() {
+  const timelineData = ref(null)
+  const quarters = ref([])
+  const activeItem = ref(null)
+  const isBladeOpen = ref(false)
+  const selectedUseCase = ref(null)
+
+  // Helper function to get quarter from date
+  function getQuarter(dateString) {
+    const date = new Date(dateString)
+    const year = date.getFullYear()
+    const month = date.getMonth() + 1
+    const quarter = Math.ceil(month / 3)
+    return { year, quarter, id: `q${quarter}-${year}` }
+  }
+
+  // Helper function to format quarter description
+  function formatQuarterDesc(q) {
+    const months = [
+      ['Jan - Mar', 'Apr - Jun', 'Jul - Sep', 'Oct - Dec']
+    ]
+    return months[0][q.quarter - 1]
+  }
+
+  // Calculate quarters from use cases
+  function calculateQuarters(useCases) {
+    const quarterSet = new Set()
+
+    useCases.forEach(useCase => {
+      const startDate = new Date(useCase.startDate)
+      const endDate = new Date(useCase.endDate)
+
+      let currentDate = new Date(startDate)
+      while (currentDate <= endDate) {
+        const q = getQuarter(currentDate.toISOString().split('T')[0])
+        quarterSet.add(q.id)
+        currentDate.setMonth(currentDate.getMonth() + 3)
+      }
+    })
+
+    const quarterArray = Array.from(quarterSet).map(id => {
+      const [q, year] = id.split('-')
+      const quarter = parseInt(q.substring(1))
+      return {
+        id,
+        year: parseInt(year),
+        quarter,
+        label: `Q${quarter} ${year}`,
+        description: formatQuarterDesc({ quarter })
+      }
+    })
+
+    quarterArray.sort((a, b) => {
+      if (a.year !== b.year) return a.year - b.year
+      return a.quarter - b.quarter
+    })
+
+    return quarterArray
+  }
+
+  // Calculate timeline bounds
+  function getTimelineBounds() {
+    if (!timelineData.value) return { minDate: new Date(), maxDate: new Date() }
+
+    const allDates = timelineData.value.useCases.flatMap(uc => [
+      new Date(uc.startDate),
+      new Date(uc.endDate)
+    ])
+
+    const minDate = new Date(Math.min(...allDates))
+    const maxDate = new Date(Math.max(...allDates))
+
+    return { minDate, maxDate }
+  }
+
+  // Convert date to timeline position (percentage)
+  function dateToPosition(dateString) {
+    const date = new Date(dateString)
+    const quarter = getQuarter(dateString)
+
+    const quarterIndex = quarters.value.findIndex(q => q.id === quarter.id)
+    if (quarterIndex === -1) return 5
+
+    const totalQuarters = quarters.value.length
+    const spacing = 85
+    const startOffset = 5
+    const position = startOffset + (quarterIndex * (spacing / (totalQuarters - 1)))
+
+    return position
+  }
+
+  // Calculate phase indicators for a use case
+  function calculatePhaseIndicators(startDate, endDate) {
+    const start = new Date(startDate)
+    const end = new Date(endDate)
+    const { minDate, maxDate } = getTimelineBounds()
+
+    const totalDuration = maxDate - minDate
+    const useCaseDuration = end - start
+    const ratio = useCaseDuration / totalDuration
+
+    const dots = []
+    for (let i = 0; i < 3; i++) {
+      const threshold = (i + 1) / 4
+      dots.push(ratio >= threshold)
+    }
+
+    return dots
+  }
+
+  // Load timeline data
+  async function loadTimelineData() {
+    try {
+      const response = await fetch('/usecases.json')
+      const data = await response.json()
+      timelineData.value = data
+      quarters.value = calculateQuarters(data.useCases)
+      return data
+    } catch (error) {
+      console.error('Error loading timeline data:', error)
+      throw error
+    }
+  }
+
+  // Get years for year markers
+  const years = computed(() => {
+    if (!quarters.value.length) return []
+    return [...new Set(quarters.value.map(q => q.year))]
+  })
+
+  // Toggle preview
+  function togglePreview(useCaseId) {
+    if (activeItem.value === useCaseId) {
+      activeItem.value = null
+    } else {
+      activeItem.value = useCaseId
+    }
+  }
+
+  // Open blade
+  function openBlade(useCaseId) {
+    const useCase = timelineData.value?.useCases.find(uc => uc.id === useCaseId)
+    if (useCase) {
+      selectedUseCase.value = useCase
+      isBladeOpen.value = true
+      document.body.style.overflow = 'hidden'
+    }
+  }
+
+  // Close blade
+  function closeBlade() {
+    isBladeOpen.value = false
+    selectedUseCase.value = null
+    document.body.style.overflow = ''
+  }
+
+  return {
+    timelineData,
+    quarters,
+    years,
+    activeItem,
+    isBladeOpen,
+    selectedUseCase,
+    loadTimelineData,
+    getQuarter,
+    dateToPosition,
+    calculatePhaseIndicators,
+    togglePreview,
+    openBlade,
+    closeBlade
+  }
+}
