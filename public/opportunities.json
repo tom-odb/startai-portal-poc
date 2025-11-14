@@ -1,0 +1,167 @@
+[
+    {
+        "opportunityId": "TENDER-1",
+        "challenge": "Hoe kunnen we het tender- en offerteproces staan",
+        "processName": "Aanvraag / aanbesteding",
+        "processStep": "Research & classificatie RFI",
+        "painPoint": "Te tijdrovend voor hoeve",
+        "desiredOutcome": "Verseinende selectie tenders",
+        "suggestedAIUse": "Analyse + scoring + forwarding",
+        "metricImpacted": "Tijd tot selectie tenders, kwaliteit tender",
+        "importance": 5
+    },
+    {
+        "opportunityId": "TENDER-2",
+        "challenge": "Hoe kunnen we het tender- en offerteproces staan",
+        "processName": "Opstart dossier",
+        "processStep": "Tekstuele en budgettaire uitleg",
+        "painPoint": "Te tijdrovend voor vaak ondersteunde vragen",
+        "desiredOutcome": "Dossier schrijf assistent, helpt bij omaken pitch / dossier",
+        "suggestedAIUse": "Tijd tot omaken pitch / dossier",
+        "metricImpacted": "Tijd tot omaken pitch / dossier",
+        "importance": 5
+    },
+    {
+        "opportunityId": "TENDER-3",
+        "challenge": "Hoe kunnen we het tender- en offerteproces staan",
+        "processName": "Opstart dossier",
+        "processStep": "Indienen dossier",
+        "painPoint": "Niet alle feedback van kleine",
+        "desiredOutcome": "Extra inzicht in receptie dossier",
+        "suggestedAIUse": "Analyse response klant bij pitch",
+        "metricImpacted": "Hogere win rate na pitch",
+        "importance": null
+    },
+    {
+        "opportunityId": "TENDER-4",
+        "challenge": "Hoe kunnen we het tender- en offerteproces staan",
+        "processName": "Opstart dossier",
+        "processStep": "Presentatiemoment",
+        "painPoint": "Klant niet altijd volledig in",
+        "desiredOutcome": "Klant visueel meenemen in verre",
+        "suggestedAIUse": "Pitchen in VR",
+        "metricImpacted": "Hogere win rate, minder extra vragen",
+        "importance": null
+    },
+    {
+        "opportunityId": "TENDER-5",
+        "challenge": "Hoe kunnen we het tender- en offerteproces staan",
+        "processName": "Opstart dossier",
+        "processStep": "Brainstorm & overleg",
+        "painPoint": "Alle ideeën verzamelen t",
+        "desiredOutcome": "Snellere convergentie",
+        "suggestedAIUse": "Clustering van concepten, ikv brief",
+        "metricImpacted": "Verwerkingstijd brainstorm verlegen",
+        "importance": null
+    },
+    {
+        "opportunityId": "TENDER-6",
+        "challenge": "Hoe kunnen we het tender- en offerteproces staan",
+        "processName": "Opstart dossier",
+        "processStep": "Selectie uitvoerend team door",
+        "painPoint": "Moeizame oefening ikv",
+        "desiredOutcome": "Automatisch voorstel best-fit",
+        "suggestedAIUse": "Voorspelling bezetting & capaciteit",
+        "metricImpacted": "Tijd tot selectie team / project lead",
+        "importance": null
+    },
+    {
+        "opportunityId": "TENDER-7",
+        "challenge": "Hoe kunnen we het tender- en offerteproces staan",
+        "processName": "Archivering dossier",
+        "processStep": "Coole ideeën recupereren uit",
+        "painPoint": "Kwalitatieve (niet-gekozen)",
+        "desiredOutcome": "Hergebruik concepten moet te",
+        "suggestedAIUse": "Hergebruik ideeën bij opstart nieuwe",
+        "metricImpacted": "Tijd tot omaken pitch / dossier",
+        "importance": null
+    },
+    {
+        "opportunityId": "TENDER-8",
+        "challenge": "Hoe kunnen we het tender- en offerteproces staan",
+        "processName": "Archivering dossier",
+        "processStep": "Referentie schrijven",
+        "painPoint": "Projecten gaan verloren, geen",
+        "desiredOutcome": "Eenvoudigere creatie van referentie",
+        "suggestedAIUse": "Interview-to-reference case assist",
+        "metricImpacted": "Aantal referentie cases uit afgerende",
+        "importance": null
+    },
+    {
+        "opportunityId": "CONCEPT-1",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concept",
+        "processName": "Briefing",
+        "processStep": "Briefing out",
+        "painPoint": "Niet voldoende informatie",
+        "desiredOutcome": "Interactie met klant zorgt voor meer",
+        "suggestedAIUse": "Klant valideert briefing met chatbot",
+        "metricImpacted": "Minder vragen tijdens / na briefing",
+        "importance": null
+    },
+    {
+        "opportunityId": "CONCEPT-2",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concept",
+        "processName": "Briefing in",
+        "processStep": "Analyse inhoud / vragen + feedback",
+        "painPoint": "Tijdverlies bij communicatie",
+        "desiredOutcome": "Elk teamlid kan briefing zelfstandig",
+        "suggestedAIUse": "Briefing in eigen stijl, 'vertaald'",
+        "metricImpacted": "Tijd Time spent op briefing",
+        "importance": null
+    },
+    {
+        "opportunityId": "CONCEPT-3",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concept",
+        "processName": "Brainstorm",
+        "processStep": "Briefing voor brainstorm",
+        "painPoint": "Prep time brainstorm te",
+        "desiredOutcome": "Automatische voorbereiding van",
+        "suggestedAIUse": "Briefing analyseren, brainstorm",
+        "metricImpacted": "Verlaging time spent door project lead",
+        "importance": null
+    },
+    {
+        "opportunityId": "CONCEPT-4",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concept",
+        "processName": "Bouwstenen concept",
+        "processStep": "Concept uitwerking",
+        "painPoint": "Gemis van inspiratie",
+        "desiredOutcome": "Real-time ondersteuning in brainstorm",
+        "suggestedAIUse": "Real-time inspiratie nodigen tijdens",
+        "metricImpacted": "Brainstorm time spent",
+        "importance": null
+    },
+    {
+        "opportunityId": "CONCEPT-5",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concept",
+        "processName": "Bouwstenen concept",
+        "processStep": "Concept uitwerking",
+        "painPoint": "Tijdsintensieve uitwerking",
+        "desiredOutcome": "Repetitieve visualisatie automatiseren",
+        "suggestedAIUse": "Ondersteunen bij visualisatie concept",
+        "metricImpacted": "Time spent in uitwerking concepten",
+        "importance": null
+    },
+    {
+        "opportunityId": "CONCEPT-6",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concept",
+        "processName": "Bouwstenen concept",
+        "processStep": "Pitch opbouw",
+        "painPoint": "Pitch niet altijd volledig aanpassen",
+        "desiredOutcome": "Individuele pitch",
+        "suggestedAIUse": "Pitch aanpassen aan vervachtingen",
+        "metricImpacted": "Hogere win rate na pitch",
+        "importance": null
+    },
+    {
+        "opportunityId": "CONCEPT-7",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concept",
+        "processName": "Brainstorm",
+        "processStep": "Notulen / visueel (post-its, whiteboard)",
+        "painPoint": "Tijdverlies bij verwerken",
+        "desiredOutcome": "Automatische rapportage",
+        "suggestedAIUse": "Text + image transcriptie automatiseren",
+        "metricImpacted": "Time spent op verwerking brainstorm",
+        "importance": null
+    }
+]

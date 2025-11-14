@@ -6,6 +6,7 @@ export function useTimeline() {
   const activeItem = ref(null)
   const isBladeOpen = ref(false)
   const selectedUseCase = ref(null)
+  const clientName = ref('')
 
   // Helper function to get quarter from date
   function getQuarter(dateString) {
@@ -116,6 +117,7 @@ export function useTimeline() {
       const response = await fetch('/usecases.json')
       const data = await response.json()
       timelineData.value = data
+      clientName.value = data.clientName || ''
       quarters.value = calculateQuarters(data.useCases)
       return data
     } catch (error) {
@@ -124,10 +126,13 @@ export function useTimeline() {
     }
   }
 
-  // Get years for year markers
+  // Get years for year markers (only years where Q1 exists)
   const years = computed(() => {
     if (!quarters.value.length) return []
-    return [...new Set(quarters.value.map(q => q.year))]
+    // Only return years where Q1 is present in the quarters array
+    return quarters.value
+      .filter(q => q.quarter === 1)
+      .map(q => q.year)
   })
 
   // Toggle preview
@@ -141,9 +146,12 @@ export function useTimeline() {
 
   // Open blade
   function openBlade(useCaseId) {
-    const useCase = timelineData.value?.useCases.find(uc => uc.id === useCaseId)
-    if (useCase) {
-      selectedUseCase.value = useCase
+    const index = timelineData.value?.useCases.findIndex(uc => uc.id === useCaseId)
+    if (index !== undefined && index !== -1) {
+      selectedUseCase.value = {
+        ...timelineData.value.useCases[index],
+        displayIndex: index + 1
+      }
       isBladeOpen.value = true
       document.body.style.overflow = 'hidden'
     }
@@ -163,6 +171,7 @@ export function useTimeline() {
     activeItem,
     isBladeOpen,
     selectedUseCase,
+    clientName,
     loadTimelineData,
     getQuarter,
     dateToPosition,

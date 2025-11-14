@@ -10,7 +10,7 @@
     @mouseleave="$emit('unhover', useCase.id)"
   >
     <div class="item-card" @click="$emit('toggle', useCase.id)">
-      <div class="item-number">{{ useCase.number }}</div>
+      <div class="item-number">{{ String(index).padStart(2, '0') }}</div>
       <div class="item-title">{{ useCase.title }}</div>
       <div class="item-phase-indicator">
         <span
@@ -41,6 +41,10 @@
 defineProps({
   useCase: {
     type: Object,
+    required: true
+  },
+  index: {
+    type: Number,
     required: true
   },
   position: {

@@ -2,7 +2,7 @@
   <div class="detail-blade" :class="{ active: isOpen }">
     <div class="blade-header">
       <div class="blade-title-section">
-        <span class="blade-number">{{ useCase?.number }}</span>
+        <span class="blade-number">{{ useCase?.displayIndex ? String(useCase.displayIndex).padStart(2, '0') : '' }}</span>
         <h2 class="blade-title">{{ useCase?.title }}</h2>
       </div>
       <button class="blade-close" @click="$emit('close')">
@@ -64,6 +64,42 @@
           <div class="kpi-item">
             <span class="kpi-icon">📊</span>
             <span class="kpi-text">{{ useCase?.kpi }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="blade-opportunities-section" v-if="useCase?.opportunities && useCase.opportunities.length > 0">
+        <button class="opportunities-header" @click="opportunitiesExpanded = !opportunitiesExpanded">
+          <h3>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"/>
+              <line x1="12" y1="8" x2="12" y2="16"/>
+              <line x1="8" y1="12" x2="16" y2="12"/>
+            </svg>
+            Opportunities ({{ useCase.opportunities.length }})
+          </h3>
+          <svg
+            class="collapse-icon"
+            :class="{ expanded: opportunitiesExpanded }"
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="opportunities-content" :class="{ expanded: opportunitiesExpanded }">
+          <div class="opportunity-list">
+            <div
+              v-for="opportunity in opportunityDetails"
+              :key="opportunity.id"
+              class="opportunity-item"
+            >
+              <span class="opportunity-description">{{ opportunity.description }}</span>
+            </div>
           </div>
         </div>
       </div>
@@ -131,7 +167,9 @@
 </template>
 
 <script setup>
-defineProps({
+import { ref, computed, onMounted } from 'vue'
+
+const props = defineProps({
   isOpen: {
     type: Boolean,
     default: false
@@ -143,4 +181,30 @@ defineProps({
 })
 
 defineEmits(['close'])
+
+const opportunitiesExpanded = ref(false)
+const opportunitiesData = ref([])
+
+// Load opportunities data
+onMounted(async () => {
+  try {
+    const response = await fetch('/opportunities.json')
+    opportunitiesData.value = await response.json()
+  } catch (error) {
+    console.error('Error loading opportunities:', error)
+  }
+})
+
+// Get opportunity details with descriptions
+const opportunityDetails = computed(() => {
+  if (!props.useCase?.opportunities || !opportunitiesData.value.length) return []
+
+  return props.useCase.opportunities.map(oppId => {
+    const opp = opportunitiesData.value.find(o => o.opportunityId === oppId)
+    return {
+      id: oppId,
+      description: opp?.desiredOutcome || oppId
+    }
+  })
+})
 </script>

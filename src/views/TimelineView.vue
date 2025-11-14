@@ -1,8 +1,8 @@
 <template>
-  <div class="page-container">
+  <div class="page-container" @click="handleClickOutside">
     <header class="main-header">
       <div class="header-content">
-        <span class="subtitle">Draft planning projecten op basis van prioriteit</span>
+        <span class="subtitle">{{ clientName }}</span>
         <h1>Horizon Timeline</h1>
       </div>
     </header>
@@ -64,7 +64,7 @@
             :data-phase="quarter.id"
             :style="{ left: `${getQuarterPosition(index)}%` }"
           >
-            <div class="marker-dot" :class="{ active: index === 0 }"></div>
+            <div class="marker-dot" :class="{ active: isCurrentQuarter(quarter) }"></div>
             <span class="marker-text-wrapper">
               <span class="marker-label">{{ quarter.label }}</span>
               <span class="marker-desc">{{ quarter.description }}</span>
@@ -87,9 +87,10 @@
           }"
         ></div>
         <TimelineItem
-          v-for="item in positionedItems"
+          v-for="(item, index) in positionedItems"
           :key="item.useCase.id"
           :use-case="item.useCase"
+          :index="index + 1"
           :position="item.position"
           :top="item.top"
           :phase-indicators="item.phaseIndicators"
@@ -124,6 +125,7 @@ const {
   activeItem,
   isBladeOpen,
   selectedUseCase,
+  clientName,
   loadTimelineData,
   dateToPosition,
   calculatePhaseIndicators,
@@ -160,6 +162,16 @@ function getYearPosition(year) {
   return startOffset + (q1Index * (spacing / (totalQuarters - 1))) - 2
 }
 
+// Check if quarter is the current quarter based on today's date
+function isCurrentQuarter(quarter) {
+  const today = new Date()
+  const currentYear = today.getFullYear()
+  const currentMonth = today.getMonth() + 1
+  const currentQuarter = Math.ceil(currentMonth / 3)
+
+  return quarter.year === currentYear && quarter.quarter === currentQuarter
+}
+
 // Position timeline items
 const positionedItems = computed(() => {
   if (!timelineData.value) return []
@@ -189,9 +201,12 @@ const positionedItems = computed(() => {
     const quarter = useTimeline().getQuarter(useCase.startDate)
     const sameQuarterItems = quarterGroups[quarter.id]
     const indexInGroup = sameQuarterItems.findIndex(uc => uc.id === useCase.id)
-    const horizontalOffset = indexInGroup * 3
+    const horizontalOffset = indexInGroup * 5
 
-    const position = basePosition + horizontalOffset
+    // Add small offset to first item in quarter to avoid overlapping with marker
+    const markerOffset = indexInGroup === 0 ? 2 : 0
+
+    const position = basePosition + horizontalOffset + markerOffset
     const phaseIndicators = calculatePhaseIndicators(useCase.startDate, useCase.endDate)
 
     // Find row with no overlap
@@ -287,6 +302,19 @@ function openBlade(useCaseId) {
 // Close blade
 function closeBlade() {
   closeBladeComposable()
+  // Also collapse any active timeline item
+  if (activeItem.value) {
+    togglePreviewComposable(null)
+  }
+}
+
+// Handle click outside to collapse active item
+function handleClickOutside(e) {
+  // Check if click is outside timeline items
+  const clickedOnItem = e.target.closest('.timeline-item')
+  if (!clickedOnItem && activeItem.value) {
+    togglePreviewComposable(null)
+  }
 }
 
 // Handle escape key
