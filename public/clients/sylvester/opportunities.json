@@ -1,0 +1,167 @@
+[
+    {
+        "opportunityId": "TENDER-1",
+        "challenge": "Hoe kunnen we het tender- en offerteproces standaardiseren en (deels) automatiseren?",
+        "processName": "Aanvraag / aanbesteding",
+        "processStep": "Research & classificatie fit",
+        "painPoint": "Te tijdrovend voor hoeveelheid geselecteerde tenders",
+        "desiredOutcome": "Versnelling selectie tenders",
+        "suggestedAIUse": "Analyse + scoring + forwarding",
+        "metricImpacted": "Tijd tot selectie tenders, kwaliteit tender keuze",
+        "importance": 2
+    },
+    {
+        "opportunityId": "TENDER-2",
+        "challenge": "Hoe kunnen we het tender- en offerteproces standaardiseren en (deels) automatiseren?",
+        "processName": "Opstart dossier",
+        "processStep": "Tekstuele en budgettaire uitwerking",
+        "painPoint": "Te tijdrovend voor vaak repetitief / copy paste werk",
+        "desiredOutcome": "Ondersteuning bij opmaak, schrijven en validatie dossier",
+        "suggestedAIUse": "Dossier schrijf assistent, helpt met volgorde, bewoording, validatie …",
+        "metricImpacted": "Tijd in opmaken pitch. /dossier",
+        "importance": 5
+    },
+    {
+        "opportunityId": "TENDER-3",
+        "challenge": "Hoe kunnen we het tender- en offerteproces standaardiseren en (deels) automatiseren?",
+        "processName": "Opstart dossier",
+        "processStep": "Indienen dossier",
+        "painPoint": "Niet alle feedback van klant correct gecapteerd",
+        "desiredOutcome": "Extra inzicht in receptie dossier bij klant voor verbeterde BAFO",
+        "suggestedAIUse": "Analyse response klant bij pitch",
+        "metricImpacted": "Hogere win rate na pitch",
+        "importance": 1
+    },
+    {
+        "opportunityId": "TENDER-4",
+        "challenge": "Hoe kunnen we het tender- en offerteproces standaardiseren en (deels) automatiseren?",
+        "processName": "Opstart dossier",
+        "processStep": "Presentatiemoment",
+        "painPoint": "Klant niet altijd volledig mee in verhaal, pitch extra doen opvallen",
+        "desiredOutcome": "Klant visueel meenemen in verhaal",
+        "suggestedAIUse": "Pitchen in VR",
+        "metricImpacted": "Hogere win rate, minder extra vragen",
+        "importance": 1
+    },
+    {
+        "opportunityId": "TENDER-5",
+        "challenge": "Hoe kunnen we het tender- en offerteproces standaardiseren en (deels) automatiseren?",
+        "processName": "Opstart dossier",
+        "processStep": "Brainstorm & overleg",
+        "painPoint": "Alle ideëen verzamelen tot één concept tijdrovend",
+        "desiredOutcome": "Snellere convergentie",
+        "suggestedAIUse": "Clustering van concepten ikv briefing",
+        "metricImpacted": "Verwerkingstijd brainstorm verlagen",
+        "importance": 2
+    },
+    {
+        "opportunityId": "TENDER-6",
+        "challenge": "Hoe kunnen we het tender- en offerteproces standaardiseren en (deels) automatiseren?",
+        "processName": "Opstart dossier",
+        "processStep": "Selectie uitvoerend team door planning",
+        "painPoint": "Moeizame oefening ikv agenda's",
+        "desiredOutcome": "Automatisch voorstel best-fit voor project lead",
+        "suggestedAIUse": "Voorspelling bezetting & capaciteit",
+        "metricImpacted": "Tijd tot selectie team / project lead",
+        "importance": 4
+    },
+    {
+        "opportunityId": "TENDER-7",
+        "challenge": "Hoe kunnen we het tender- en offerteproces standaardiseren en (deels) automatiseren?",
+        "processName": "Archivering dossier",
+        "processStep": "Coole ideeën recupereren uit vorige dossiers",
+        "painPoint": "Kwalitatieve (niet-gekozen) concepten gaan verloren",
+        "desiredOutcome": "Hergebruik concepten moet leiden tot snellere dossiers",
+        "suggestedAIUse": "Hergebruik ideëen bij opstart nieuw dossier",
+        "metricImpacted": "Tijd in opmaken pitch. /dossier",
+        "importance": 5
+    },
+    {
+        "opportunityId": "TENDER-8",
+        "challenge": "Hoe kunnen we het tender- en offerteproces standaardiseren en (deels) automatiseren?",
+        "processName": "Archivering dossier",
+        "processStep": "Referentie schrijven",
+        "painPoint": "Projecten gaan verloren, geen marketing / communicatie over",
+        "desiredOutcome": "Eenvoudigere creatie van referentie cases",
+        "suggestedAIUse": "Interview-to-reference case assistent",
+        "metricImpacted": "Aantal referentie cases uit afgeronde projecten",
+        "importance": 2
+    },
+    {
+        "opportunityId": "CONCEPT-1",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concepten versnellen met AI-tools?",
+        "processName": "Briefing",
+        "processStep": "Briefing out",
+        "painPoint": "Niet voldoende informatie voor/na briefing",
+        "desiredOutcome": "Interactie met klant zorgt voor meer details in briefing",
+        "suggestedAIUse": "Klant valideert briefing met chatbot",
+        "metricImpacted": "Minder vragen tijdens / na briefing",
+        "importance": 2
+    },
+    {
+        "opportunityId": "CONCEPT-2",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concepten versnellen met AI-tools?",
+        "processName": "Briefiing in",
+        "processStep": "Analyse inhoud / vragen + feedback verzamelen",
+        "painPoint": "Tijdverlies bij communicatie briefing",
+        "desiredOutcome": "Elk teamlid kan briefing zelfstandig doornemen en gelijk interpreteren",
+        "suggestedAIUse": "Briefing in eigen stijl, \"vertaald\" door chatbot",
+        "metricImpacted": "Time spent op briefing",
+        "importance": 1
+    },
+    {
+        "opportunityId": "CONCEPT-3",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concepten versnellen met AI-tools?",
+        "processName": "Brainstorm",
+        "processStep": "Briefing voor brainstorm",
+        "painPoint": "Prep time brainstorm te duur / moeizaam",
+        "desiredOutcome": "Automatische voorbereiding workshop",
+        "suggestedAIUse": "Briefing analyseren, brainstorm voorbereiden obv klantinformatie, verwachtingen",
+        "metricImpacted": "Verlaging time spent door project lead op voorbereiding workshop",
+        "importance": 5
+    },
+    {
+        "opportunityId": "CONCEPT-4",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concepten versnellen met AI-tools?",
+        "processName": "Bouwstenen concept",
+        "processStep": "Concept uitwerking",
+        "painPoint": "Gemis van inspiratie",
+        "desiredOutcome": "Real-time ondersteuning in brainstorm",
+        "suggestedAIUse": "Real-time inspiratie opdoen tijdens workshop met wilde ideeën, concepten …",
+        "metricImpacted": "Brainstorm time spent",
+        "importance": 5
+    },
+    {
+        "opportunityId": "CONCEPT-5",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concepten versnellen met AI-tools?",
+        "processName": "Bouwstenen concept",
+        "processStep": "Concept uitwerking",
+        "painPoint": "Tijdsintensieve uitwerking concepten",
+        "desiredOutcome": "Repetitieve visualisatie automatiseren",
+        "suggestedAIUse": "Ondersteunen bij visualisatie concepten na creatie",
+        "metricImpacted": "Time spent in uitwerking concepten",
+        "importance": 5
+    },
+    {
+        "opportunityId": "CONCEPT-6",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concepten versnellen met AI-tools?",
+        "processName": "Bouwstenen concept",
+        "processStep": "Pitch opbouw",
+        "painPoint": "Pitch niet altijd volledig aangepast aan elke klant / contactpersoon",
+        "desiredOutcome": "Individuele pitch",
+        "suggestedAIUse": "Pitch aanpassen aan verwachtingen klant (~podcast, video, tekst …)",
+        "metricImpacted": "Hogere win rate na pitch",
+        "importance": 1
+    },
+    {
+        "opportunityId": "CONCEPT-7",
+        "challenge": "Hoe kunnen we creatie en visualisatie van concepten versnellen met AI-tools?",
+        "processName": "Brainstorm",
+        "processStep": "Notulen / visueel (post-its, whiteboard) transcriberen",
+        "painPoint": "Tijdverlies bij verwerking brainstorm",
+        "desiredOutcome": "Automatische rapportage",
+        "suggestedAIUse": "Tekst + image transcriptie automatisch",
+        "metricImpacted": "Time spent op verwerking brainstorm",
+        "importance": 2
+    }
+]

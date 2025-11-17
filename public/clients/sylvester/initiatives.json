@@ -1,0 +1,131 @@
+{
+  "clientName": "Sylvester",
+  "initiatives": [
+    {
+      "id": 1,
+      "opportunities": ["TENDER-1", "TENDER-2"],
+      "title": "AI Tender Assistant - Selectie & Scoring",
+      "category": "tender_management",
+      "startDate": "2026-02-01",
+      "endDate": "2026-05-31",
+      "now": ["RFI analyse + scoring matrix", "Automatische tender classificatie"],
+      "next": ["Predictieve win-kans berekening", "Automatisch team suggesties"],
+      "later": ["Volledig geautomatiseerde go/no-go beslissing"],
+      "painPoints": "Te veel tijd besteed aan het doorlezen en evalueren van tenders die niet relevant zijn. Missen van kansrijke tenders door gebrek aan capaciteit voor grondige analyse.",
+      "outcome": "AI-gestuurde tender screening die automatisch RFI's analyseert, scoort op relevantie en fit, en direct doorverwijst naar juiste team met eerste inschatting.",
+      "process": "Tender aanvraag → Research & Classificatie → Team toewijzing",
+      "kpis": [
+        "70% reductie in tijd tot tender selectie",
+        "30% hogere win rate door betere selectie"
+      ]
+    },
+    {
+      "id": 2,
+      "opportunities": ["TENDER-7", "TENDER-8"],
+      "title": "Knowledge Mining - Hergebruik Concepten & Cases",
+      "category": "knowledge_management",
+      "startDate": "2026-03-01",
+      "endDate": "2026-06-30",
+      "now": ["Archivering concepten met tags", "Semi-automatische case extractie"],
+      "next": ["Intelligente concept suggesties bij nieuwe pitch", "Auto-generatie reference cases"],
+      "later": ["Predictief concept matching op basis van briefing"],
+      "painPoints": "Waardevolle concepten en ideeën gaan verloren na verloren pitches. Moeilijk om relevante referenties terug te vinden uit afgeronde projecten.",
+      "outcome": "AI-systeem dat automatisch niet-gebruikte concepten archiveert, categoriseert en suggereert bij nieuwe opportuniteiten. Interview-to-reference tool voor case creatie.",
+      "process": "Archivering → Tagging & Categorisatie → Hergebruik suggestie",
+      "kpis": [
+        "40% hergebruik van concepten",
+        "5x snellere reference case creatie"
+      ]
+    },
+    {
+      "id": 3,
+      "opportunities": ["CONCEPT-1", "CONCEPT-2", "CONCEPT-3"],
+      "title": "Smart Briefing Interpreter",
+      "category": "briefing_optimization",
+      "startDate": "2026-04-01",
+      "endDate": "2026-07-31",
+      "now": ["Briefing chatbot voor klant validatie", "Automatische briefing samenvatting"],
+      "next": ["Gepersonaliseerde briefing vertaling per teamlid", "Auto-generatie brainstorm prep"],
+      "later": ["Predictieve vraagstelling tijdens briefing"],
+      "painPoints": "Briefings zijn vaak incompleet of onduidelijk, wat leidt tot miscommunicatie. Elk teamlid moet briefing apart doornemen wat tijd kost.",
+      "outcome": "AI-chatbot die klanten begeleidt bij briefing completering. Automatische vertaling van briefing in verschillende stijlen/formats voor verschillende teamleden.",
+      "process": "Briefing intake → Validatie & Verrijking → Team distributie",
+      "kpis": [
+        "50% minder opvolg vragen",
+        "60% reductie briefing prep tijd"
+      ]
+    },
+    {
+      "id": 4,
+      "opportunities": ["TENDER-4", "CONCEPT-6"],
+      "title": "Immersive Pitch Experience - VR/AR Presentaties",
+      "category": "presentation_innovation",
+      "startDate": "2025-12-01",
+      "endDate": "2025-12-31",
+      "now": ["VR pitch prototypes", "Personalisatie pitch op klantprofiel"],
+      "next": ["Real-time sentiment analyse tijdens pitch", "Dynamische content aanpassing"],
+      "later": ["Volledig AI-gegenereerde VR experiences"],
+      "painPoints": "Klanten zijn niet altijd volledig betrokken tijdens pitches. Moeilijk om complexe concepten visueel over te brengen.",
+      "outcome": "VR/AR pitch oplossing die klanten onderdompelt in concepten. AI past presentatie real-time aan op basis van klant reacties en profiel.",
+      "process": "Pitch voorbereiding → VR/AR creatie → Live presentatie met aanpassingen",
+      "kpis": [
+        "40% hogere win rate",
+        "30% minder opvolgvragen na pitch"
+      ]
+    },
+    {
+      "id": 5,
+      "opportunities": ["CONCEPT-4", "CONCEPT-5"],
+      "title": "Creative AI Co-Pilot",
+      "category": "creative_assistance",
+      "startDate": "2026-02-15",
+      "endDate": "2026-06-15",
+      "now": ["Real-time inspiratie suggesties", "Basis visualisatie generatie"],
+      "next": ["Volledige concept visualisaties", "Stijl-consistente variaties"],
+      "later": ["Autonome concept uitwerking op basis van briefing"],
+      "painPoints": "Creatieve blokkades tijdens brainstorms. Repetitieve visualisatie taken kosten veel tijd.",
+      "outcome": "AI co-pilot die real-time inspiratie biedt tijdens brainstorms en automatisch basis visualisaties genereert voor concepten.",
+      "process": "Brainstorm → AI suggesties → Visualisatie generatie",
+      "kpis": [
+        "50% reductie in concept uitwerking tijd",
+        "2x meer concepten per brainstorm"
+      ]
+    },
+    {
+      "id": 6,
+      "opportunities": ["TENDER-5", "CONCEPT-7"],
+      "title": "Brainstorm Intelligence Suite",
+      "category": "collaboration_tools",
+      "startDate": "2026-03-15",
+      "endDate": "2026-07-15",
+      "now": ["Automatische notulering", "Whiteboard digitalisatie"],
+      "next": ["Ideeën clustering & prioritering", "Automatische actie extractie"],
+      "later": ["Predictieve brainstorm facilitatie"],
+      "painPoints": "Veel tijd verloren aan verwerken brainstorm output. Convergentie naar beste ideeën duurt te lang.",
+      "outcome": "AI-suite die brainstorms automatisch documenteert, ideeën clustert, en convergentie versnelt door intelligente groepering en prioritering.",
+      "process": "Brainstorm → Auto-transcriptie → Clustering & Rapportage",
+      "kpis": [
+        "70% reductie verwerkingstijd",
+        "40% snellere convergentie"
+      ]
+    },
+    {
+      "id": 7,
+      "opportunities": ["TENDER-3", "TENDER-6"],
+      "title": "Predictive Project Intelligence",
+      "category": "project_optimization",
+      "startDate": "2026-08-15",
+      "endDate": "2026-08-31",
+      "now": ["Response analyse na pitch", "Basis team matching"],
+      "next": ["Win-kans predictie", "Capaciteit forecasting"],
+      "later": ["Volledig geautomatiseerde resource planning"],
+      "painPoints": "Geen inzicht in receptie van pitch bij klant. Moeilijke team selectie en capaciteitsplanning.",
+      "outcome": "AI-systeem dat klant responses analyseert voor inzichten, voorspelt beste team samenstelling en automatisch capaciteit plant.",
+      "process": "Pitch → Response analyse → Team suggestie → Planning",
+      "kpis": [
+        "25% hogere win rate",
+        "50% snellere team allocatie"
+      ]
+    }
+  ]
+}

@@ -58,10 +58,12 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, nextTick } from 'vue'
-import { useTimeline } from '@/composables/useTimeline'
+import { useRoute } from 'vue-router'
+import { useInitiatives } from '@/composables/useInitiatives'
 import OpportunityCard from '@/components/OpportunityCard.vue'
 
-const { loadTimelineData } = useTimeline()
+const route = useRoute()
+const { loadTimelineData } = useInitiatives()
 
 const opportunities = ref([])
 const flippedCards = ref(new Set())
@@ -74,8 +76,9 @@ const showScrollBottom = ref(false)
 // Load opportunities data and client name
 onMounted(async () => {
   try {
-    await loadTimelineData() // Load client name
-    const response = await fetch('/opportunities.json')
+    const clientId = route.params.clientId
+    await loadTimelineData(clientId) // Load client name
+    const response = await fetch(`/clients/${clientId}/opportunities.json`)
     opportunities.value = await response.json()
     nextTick(() => {
       updateScrollIndicators()

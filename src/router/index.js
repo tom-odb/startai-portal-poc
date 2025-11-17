@@ -1,21 +1,23 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import TimelineView from '../views/TimelineView.vue'
 import OpportunitiesView from '../views/OpportunitiesView.vue'
+import ClientSelectView from '../views/ClientSelectView.vue'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
     {
       path: '/',
-      redirect: '/timeline'
+      name: 'clients',
+      component: ClientSelectView
     },
     {
-      path: '/timeline',
+      path: '/:clientId/timeline',
       name: 'timeline',
       component: TimelineView
     },
     {
-      path: '/opportunities',
+      path: '/:clientId/opportunities',
       name: 'opportunities',
       component: OpportunitiesView
     }

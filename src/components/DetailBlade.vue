@@ -2,8 +2,8 @@
   <div class="detail-blade" :class="{ active: isOpen }">
     <div class="blade-header">
       <div class="blade-title-section">
-        <span class="blade-number">{{ useCase?.displayIndex ? String(useCase.displayIndex).padStart(2, '0') : '' }}</span>
-        <h2 class="blade-title">{{ useCase?.title }}</h2>
+        <span class="blade-number">{{ initiative?.displayIndex ? String(initiative.displayIndex).padStart(2, '0') : '' }}</span>
+        <h2 class="blade-title">{{ initiative?.title }}</h2>
       </div>
       <button class="blade-close" @click="$emit('close')">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -22,7 +22,7 @@
           </div>
           <div class="blade-card-content">
             <h3>Pijnpunten</h3>
-            <p class="blade-text">{{ useCase?.pijnpunten }}</p>
+            <p class="blade-text">{{ initiative?.painPoints }}</p>
           </div>
         </div>
         <div class="blade-card">
@@ -34,7 +34,7 @@
           </div>
           <div class="blade-card-content">
             <h3>Doelen</h3>
-            <p class="blade-text">{{ useCase?.uitkomst }}</p>
+            <p class="blade-text">{{ initiative?.outcome }}</p>
           </div>
         </div>
         <div class="blade-card">
@@ -45,10 +45,10 @@
           </div>
           <div class="blade-card-content">
             <h3>Proces</h3>
-            <p class="blade-text">{{ useCase?.proces }}</p>
+            <p class="blade-text">{{ initiative?.process }}</p>
           </div>
         </div>
-        <div class="blade-card" v-if="useCase?.opportunities && useCase.opportunities.length > 0">
+        <div class="blade-card" v-if="initiative?.opportunities && initiative.opportunities.length > 0">
           <div class="card-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="12" cy="12" r="10"/>
@@ -57,7 +57,7 @@
             </svg>
           </div>
           <div class="blade-card-content">
-            <h3>Opportuniteiten ({{ useCase.opportunities.length }})</h3>
+            <h3>Opportuniteiten ({{ initiative.opportunities.length }})</h3>
             <ul class="blade-list">
               <li v-for="opportunity in opportunityDetails" :key="opportunity.id">
                 {{ opportunity.description }}
@@ -67,7 +67,7 @@
         </div>
       </div>
 
-      <div class="blade-kpi-section" v-if="useCase?.kpi && useCase.kpi.length > 0">
+      <div class="blade-kpi-section" v-if="initiative?.kpis && initiative.kpis.length > 0">
         <h3>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
             <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
@@ -77,7 +77,7 @@
         </h3>
         <ul class="kpi-list">
           <li
-            v-for="(kpi, index) in useCase.kpi"
+            v-for="(kpi, index) in initiative.kpis"
             :key="index"
             class="kpi-item"
           >
@@ -113,30 +113,30 @@
           <div class="blade-timeline-phases">
             <div class="blade-timeline-phase">
               <ul class="phase-items">
-                <li v-if="!useCase?.now || useCase.now.length === 0" class="empty">
+                <li v-if="!initiative?.now || initiative.now.length === 0" class="empty">
                   Geen items gepland
                 </li>
-                <li v-for="(item, index) in useCase?.now" :key="index">
+                <li v-for="(item, index) in initiative?.now" :key="index">
                   {{ item }}
                 </li>
               </ul>
             </div>
             <div class="blade-timeline-phase">
               <ul class="phase-items">
-                <li v-if="!useCase?.next || useCase.next.length === 0" class="empty">
+                <li v-if="!initiative?.next || initiative.next.length === 0" class="empty">
                   Geen items gepland
                 </li>
-                <li v-for="(item, index) in useCase?.next" :key="index">
+                <li v-for="(item, index) in initiative?.next" :key="index">
                   {{ item }}
                 </li>
               </ul>
             </div>
             <div class="blade-timeline-phase">
               <ul class="phase-items">
-                <li v-if="!useCase?.later || useCase.later.length === 0" class="empty">
+                <li v-if="!initiative?.later || initiative.later.length === 0" class="empty">
                   Geen items gepland
                 </li>
-                <li v-for="(item, index) in useCase?.later" :key="index">
+                <li v-for="(item, index) in initiative?.later" :key="index">
                   {{ item }}
                 </li>
               </ul>
@@ -149,14 +149,17 @@
 </template>
 
 <script setup>
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, watch } from 'vue'
+import { useRoute } from 'vue-router'
+
+const route = useRoute()
 
 const props = defineProps({
   isOpen: {
     type: Boolean,
     default: false
   },
-  useCase: {
+  initiative: {
     type: Object,
     default: null
   }
@@ -167,20 +170,32 @@ defineEmits(['close'])
 const opportunitiesData = ref([])
 
 // Load opportunities data
-onMounted(async () => {
+async function loadOpportunities() {
+  const clientId = route.params.clientId
+  if (!clientId) return
+
   try {
-    const response = await fetch('/opportunities.json')
+    const response = await fetch(`/clients/${clientId}/opportunities.json`)
     opportunitiesData.value = await response.json()
   } catch (error) {
     console.error('Error loading opportunities:', error)
   }
+}
+
+onMounted(() => {
+  loadOpportunities()
+})
+
+// Reload opportunities when route changes
+watch(() => route.params.clientId, () => {
+  loadOpportunities()
 })
 
 // Get opportunity details with descriptions
 const opportunityDetails = computed(() => {
-  if (!props.useCase?.opportunities || !opportunitiesData.value.length) return []
+  if (!props.initiative?.opportunities || !opportunitiesData.value.length) return []
 
-  return props.useCase.opportunities.map(oppId => {
+  return props.initiative.opportunities.map(oppId => {
     const opp = opportunitiesData.value.find(o => o.opportunityId === oppId)
     return {
       id: oppId,

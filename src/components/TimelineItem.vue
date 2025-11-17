@@ -2,16 +2,16 @@
   <div
     class="timeline-item"
     :class="{ active: isActive }"
-    :data-case="useCase.id"
-    :data-category="useCase.category"
+    :data-case="initiative.id"
+    :data-category="initiative.category"
     :data-position="positionPx"
     :style="{ left: `${positionPx}px`, top: `${top}px` }"
-    @mouseenter="$emit('hover', useCase.id)"
-    @mouseleave="$emit('unhover', useCase.id)"
+    @mouseenter="$emit('hover', initiative.id)"
+    @mouseleave="$emit('unhover', initiative.id)"
   >
-    <div class="item-card" @click="$emit('toggle', useCase.id)">
+    <div class="item-card" @click="$emit('toggle', initiative.id)">
       <div class="item-number">{{ String(index).padStart(2, '0') }}</div>
-      <div class="item-title">{{ useCase.title }}</div>
+      <div class="item-title">{{ initiative.title }}</div>
       <div class="item-phase-indicator">
         <span
           v-for="(active, index) in phaseIndicators"
@@ -24,13 +24,13 @@
     <div class="item-preview">
       <div class="preview-section">
         <h4>Pijnpunten</h4>
-        <p class="preview-text">{{ useCase.pijnpunten }}</p>
+        <p class="preview-text">{{ initiative.painPoints }}</p>
       </div>
       <div class="preview-section">
         <h4>Oplossing</h4>
-        <p class="preview-text">{{ useCase.uitkomst }}</p>
+        <p class="preview-text">{{ initiative.outcome }}</p>
       </div>
-      <button class="details-btn" @click.stop="$emit('openBlade', useCase.id)">
+      <button class="details-btn" @click.stop="$emit('openBlade', initiative.id)">
         Meer details →
       </button>
     </div>
@@ -39,7 +39,7 @@
 
 <script setup>
 defineProps({
-  useCase: {
+  initiative: {
     type: Object,
     required: true
   },

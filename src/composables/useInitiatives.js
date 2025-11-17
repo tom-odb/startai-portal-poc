@@ -1,11 +1,11 @@
 import { ref, computed } from 'vue'
 
-export function useTimeline() {
+export function useInitiatives() {
   const timelineData = ref(null)
   const quarters = ref([])
   const activeItem = ref(null)
   const isBladeOpen = ref(false)
-  const selectedUseCase = ref(null)
+  const selectedInitiative = ref(null)
   const clientName = ref('')
 
   // Helper function to get quarter from date
@@ -25,13 +25,13 @@ export function useTimeline() {
     return months[0][q.quarter - 1]
   }
 
-  // Calculate quarters from use cases
-  function calculateQuarters(useCases) {
+  // Calculate quarters from initiatives
+  function calculateQuarters(initiatives) {
     const quarterSet = new Set()
 
-    useCases.forEach(useCase => {
-      const startDate = new Date(useCase.startDate)
-      const endDate = new Date(useCase.endDate)
+    initiatives.forEach(initiative => {
+      const startDate = new Date(initiative.startDate)
+      const endDate = new Date(initiative.endDate)
 
       let currentDate = new Date(startDate)
       while (currentDate <= endDate) {
@@ -65,9 +65,9 @@ export function useTimeline() {
   function getTimelineBounds() {
     if (!timelineData.value) return { minDate: new Date(), maxDate: new Date() }
 
-    const allDates = timelineData.value.useCases.flatMap(uc => [
-      new Date(uc.startDate),
-      new Date(uc.endDate)
+    const allDates = timelineData.value.initiatives.flatMap(initiative => [
+      new Date(initiative.startDate),
+      new Date(initiative.endDate)
     ])
 
     const minDate = new Date(Math.min(...allDates))
@@ -104,15 +104,15 @@ export function useTimeline() {
     return position
   }
 
-  // Calculate phase indicators for a use case
+  // Calculate phase indicators for an initiative
   function calculatePhaseIndicators(startDate, endDate) {
     const start = new Date(startDate)
     const end = new Date(endDate)
     const { minDate, maxDate } = getTimelineBounds()
 
     const totalDuration = maxDate - minDate
-    const useCaseDuration = end - start
-    const ratio = useCaseDuration / totalDuration
+    const initiativeDuration = end - start
+    const ratio = initiativeDuration / totalDuration
 
     const dots = []
     for (let i = 0; i < 3; i++) {
@@ -124,13 +124,21 @@ export function useTimeline() {
   }
 
   // Load timeline data
-  async function loadTimelineData() {
+  async function loadTimelineData(clientId) {
+    if (!clientId) {
+      console.error('Client ID is required')
+      throw new Error('Client ID is required')
+    }
+
     try {
-      const response = await fetch('/usecases.json')
+      const response = await fetch(`/clients/${clientId}/initiatives.json`)
+      if (!response.ok) {
+        throw new Error(`Failed to load initiatives: ${response.statusText}`)
+      }
       const data = await response.json()
       timelineData.value = data
       clientName.value = data.clientName || ''
-      quarters.value = calculateQuarters(data.useCases)
+      quarters.value = calculateQuarters(data.initiatives)
       return data
     } catch (error) {
       console.error('Error loading timeline data:', error)
@@ -148,20 +156,20 @@ export function useTimeline() {
   })
 
   // Toggle preview
-  function togglePreview(useCaseId) {
-    if (activeItem.value === useCaseId) {
+  function togglePreview(initiativeId) {
+    if (activeItem.value === initiativeId) {
       activeItem.value = null
     } else {
-      activeItem.value = useCaseId
+      activeItem.value = initiativeId
     }
   }
 
   // Open blade
-  function openBlade(useCaseId) {
-    const index = timelineData.value?.useCases.findIndex(uc => uc.id === useCaseId)
+  function openBlade(initiativeId) {
+    const index = timelineData.value?.initiatives.findIndex(initiative => initiative.id === initiativeId)
     if (index !== undefined && index !== -1) {
-      selectedUseCase.value = {
-        ...timelineData.value.useCases[index],
+      selectedInitiative.value = {
+        ...timelineData.value.initiatives[index],
         displayIndex: index + 1
       }
       isBladeOpen.value = true
@@ -172,7 +180,7 @@ export function useTimeline() {
   // Close blade
   function closeBlade() {
     isBladeOpen.value = false
-    selectedUseCase.value = null
+    selectedInitiative.value = null
     document.body.style.overflow = ''
   }
 
@@ -182,7 +190,7 @@ export function useTimeline() {
     years,
     activeItem,
     isBladeOpen,
-    selectedUseCase,
+    selectedInitiative,
     clientName,
     loadTimelineData,
     getQuarter,
